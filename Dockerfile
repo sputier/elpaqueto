@@ -14,7 +14,7 @@ ARG SOURCE_URL=https://github.com/sputier/ElPaqueto
 
 ## Build stage: runs on the build machine's platform and cross-compiles for the target architecture,
 ## so that a multi-platform build does not run the SDK under emulation.
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0.404-alpine3.24 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.24 AS build
 ARG TARGETARCH
 WORKDIR /repo
 
@@ -52,7 +52,7 @@ RUN dotnet publish src/ElPaqueto/ElPaqueto.csproj \
         -p UseAppHost=false
 
 ## Runtime image.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-alpine3.24 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-alpine3.24 AS runtime
 ARG Version
 ARG REVISION
 ARG SOURCE_URL
